@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Coffee — кав'ярня з онлайн-бронюванням</title>
+<meta name="description" content="Демо-сайт кав'ярні: меню, простір і бронювання столика на інтерактивному плані залу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6EFE6; --paper:#FBF7F1; --ink:#271B15; --ink-2:#4A3A31; --muted:#86766B; --line:#E7DCCF;
+  --caramel:#C8873A; --caramel-2:#E2A55E; --espresso:#1B120E; --espresso-2:#241913; --edge:#3A2B22;
+  --rose:#EBC9B4; --radius:24px; --shadow:0 34px 60px -34px rgba(39,27,21,.45);
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px}
+.wrap{width:min(1200px, calc(100% - 40px));margin-inline:auto}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:22px 0;transition:background .35s, padding .35s, box-shadow .35s}
+.nav.scrolled{background:rgba(246,239,230,.84);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 0}
+.nav .wrap{display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:11px;font:700 27px/1 var(--serif);letter-spacing:.2px}
+.logo i{width:32px;height:32px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 30%, #F6CB8E, var(--caramel) 55%, #85521F);box-shadow:inset -3px -4px 8px rgba(0,0,0,.2), 0 0 0 5px rgba(200,135,58,.14)}
+.links{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{position:relative;opacity:.78;transition:opacity .2s}
+.links a:hover{opacity:1}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--caramel);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:700;font-size:15px;white-space:nowrap;transition:transform .2s, box-shadow .2s, background .2s, border-color .2s}
+.btn svg{width:18px;height:18px}
+.btn-dark{background:var(--ink);color:var(--paper);box-shadow:0 14px 30px -14px rgba(39,27,21,.7)}
+.btn-dark:hover{transform:translateY(-2px);background:#3B2A21}
+.btn-line{background:transparent;border:1.5px solid rgba(39,27,21,.22)}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn-caramel{background:var(--caramel);color:#fff;box-shadow:0 16px 34px -16px rgba(200,135,58,.9)}
+.btn-caramel:hover{background:#B57630;transform:translateY(-2px)}
+.btn-caramel:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.nav .btn{margin-left:8px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100vh, 940px);display:grid;align-items:center;padding:150px 0 90px;overflow:hidden;isolation:isolate}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.6;z-index:-1}
+.b1{width:560px;height:560px;background:var(--rose);right:-140px;top:40px}
+.b2{width:460px;height:460px;background:#F2D4A4;left:-180px;bottom:-90px}
+.live{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--line);font-size:13px;font-weight:700;margin-bottom:26px}
+.live i{width:8px;height:8px;border-radius:50%;background:#3BA55C;animation:ping 2s infinite}
+.live.closed i{background:#C0563B;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(59,165,92,.55)}70%{box-shadow:0 0 0 10px rgba(59,165,92,0)}100%{box-shadow:0 0 0 0 rgba(59,165,92,0)}}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel)}
+.eyebrow::before{content:"";width:30px;height:1.5px;background:currentColor}
+h1{font:600 clamp(52px, 6.6vw, 98px)/.95 var(--serif);letter-spacing:-.015em;margin:18px 0 24px}
+h1 em{font-style:italic;font-weight:500;color:var(--caramel)}
+.lead{font-size:18.5px;color:var(--ink-2);max-width:520px;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:36px 0 46px}
+.facts{display:flex;gap:36px;flex-wrap:wrap;padding-top:30px;border-top:1px solid var(--line);max-width:560px}
+.fact b{display:block;font:600 30px/1.05 var(--serif)}
+.fact span{font-size:13px;color:var(--muted);font-weight:600}
+.visual{position:relative;width:100%;max-width:580px;justify-self:end;aspect-ratio:1}
+.visual .cup{width:100%;height:100%;filter:drop-shadow(0 46px 50px rgba(39,27,21,.28))}
+.steam path{fill:none;stroke:rgba(120,86,64,.33);stroke-width:7;stroke-linecap:round;stroke-dasharray:150;animation:steam 4.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.4s}
+.steam path:nth-child(3){animation-delay:2.8s}
+@keyframes steam{0%{stroke-dashoffset:150;opacity:0;transform:translateY(14px)}35%{opacity:1}100%{stroke-dashoffset:-150;opacity:0;transform:translateY(-30px)}}
+.bean{position:absolute;width:44px;animation:float 7s ease-in-out infinite}
+.bean:nth-of-type(2){animation-duration:8.5s;animation-delay:-2s}
+.bean:nth-of-type(3){animation-duration:6.5s;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-18px) rotate(calc(var(--r) + 16deg))}}
+.stamp{position:absolute;left:0;bottom:6%;width:138px;height:138px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow)}
+.stamp svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 20s linear infinite}
+.stamp svg.ring text{font:800 10.5px var(--sans);letter-spacing:.32em;fill:#F3E6D6}
+.stamp .core{width:54px;height:54px;border-radius:50%;background:var(--caramel);display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:20px 0;transform:rotate(-1.4deg);margin:0 -30px}
+.track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.track span{font:500 italic 30px/1 var(--serif);padding-right:56px;white-space:nowrap}
+.track span::after{content:"✦";margin-left:56px;color:var(--caramel);font:400 normal 17px/1 var(--sans);vertical-align:middle}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:130px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px;flex-wrap:wrap}
+h2{font:600 clamp(42px, 4.8vw, 68px)/1 var(--serif);margin:12px 0 0;letter-spacing:-.01em}
+h2 em{font-style:italic;font-weight:500;color:var(--caramel)}
+.sec-head p{max-width:450px;color:var(--ink-2);margin:0;font-size:16.5px}
+
+/* menu */
+.tabs{display:flex;gap:6px;padding:6px;background:#EEE3D5;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:34px;scrollbar-width:none}
+.tab{border:0;background:transparent;padding:12px 24px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink-2);white-space:nowrap;transition:background .25s, color .25s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 64px;min-height:420px;align-content:start}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(12px);animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards}
+.item h3{margin:0;font:600 26px/1.15 var(--serif)}
+.item .dots{border-bottom:2px dotted #CDBFAF;transform:translateY(-6px)}
+.item .price{font-weight:800;font-size:17px}
+.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14.5px}
+.tag{display:inline-block;font:800 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--caramel);color:#fff;padding:6px 9px;border-radius:999px;margin-left:12px;vertical-align:5px}
+@keyframes rise{to{opacity:1;transform:none}}
+.menu-note{margin-top:28px;color:var(--muted);font-size:14px}
+
+/* space */
+.space-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:22px}
+.card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:460px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;box-shadow:var(--shadow);isolation:isolate;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-6px)}
+.card .art{position:absolute;inset:0;width:100%;height:100%;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top, rgba(18,11,8,.82), rgba(18,11,8,0) 58%)}
+.card small{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.card h3{font:600 38px/1 var(--serif);margin:8px 0 10px}
+.card p{margin:0;opacity:.88;font-size:15px;max-width:330px}
+
+/* booking */
+.booking{background:var(--espresso);color:#F4EADF;position:relative;overflow:hidden;isolation:isolate}
+.booking::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle, rgba(200,135,58,.22), transparent 65%);right:-250px;top:-250px;z-index:-1}
+.booking h2{color:#FBF4EA}
+.booking .sec-head p{color:#BBA999}
+.tg-note{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:9px 15px;border-radius:999px;background:rgba(42,171,238,.12);color:#9FD6F5;font-size:13.5px;font-weight:700}
+.tg-note svg{width:18px;height:18px}
+.book-grid{display:grid;grid-template-columns:390px 1fr;gap:26px;align-items:start}
+.panel{background:var(--espresso-2);border:1px solid var(--edge);border-radius:var(--radius);padding:26px}
+.label{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A28F82;margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(7, 1fr);gap:6px;margin-bottom:26px}
+.chip{border:1px solid #47362B;background:transparent;border-radius:14px;padding:9px 4px;text-align:center;font-weight:800;font-size:15px;color:#EFE0D0;transition:background .2s, border-color .2s, color .2s, opacity .2s}
+.chip small{display:block;font-weight:700;font-size:10.5px;color:#A28F82;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.chip:hover:not(:disabled){border-color:var(--caramel)}
+.chip[aria-pressed=true]{background:var(--caramel);border-color:var(--caramel);color:#fff}
+.chip[aria-pressed=true] small{color:#FCE6CC}
+.chip:disabled{opacity:.28;cursor:not-allowed}
+.times{position:relative;display:grid;grid-template-columns:repeat(4, 1fr);gap:6px;margin-bottom:26px;max-height:210px;overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#47362B transparent}
+.times .chip{font-size:14px;padding:10px 4px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid #47362B;background:transparent;color:#F4EADF;font-size:22px;line-height:1;transition:border-color .2s, background .2s}
+.stepper button:hover:not(:disabled){border-color:var(--caramel)}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+.stepper output{font:600 38px/1 var(--serif);min-width:44px;text-align:center;color:#FBF4EA}
+.stepper span{color:#A28F82;font-size:14px;font-weight:600}
+.plan{padding:20px}
+.plan svg{width:100%;height:auto}
+.wall{fill:#211711;stroke:#4A382C;stroke-width:3}
+.win{stroke:#E2A55E;stroke-width:5;stroke-linecap:round;opacity:.75}
+.bar{fill:#2F231B;stroke:#4A382C;stroke-width:2}
+.plan-text{fill:#7E6B5E;font:800 11px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.table{cursor:pointer;outline:none}
+.table .top{fill:#4B382D;stroke:#6E5545;stroke-width:2;transition:fill .25s, stroke .25s}
+.table .seat{fill:#6E5545;transition:fill .25s}
+.table .num{fill:#F4EADF;font:800 14px var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.table:hover .top,.table:focus-visible .top{stroke:var(--caramel-2);stroke-width:3}
+.table.busy{cursor:not-allowed}
+.table.busy .top{fill:#2A1F18;stroke:#3C2D24;stroke-dasharray:5 5}
+.table.busy .seat{fill:#3C2D24}
+.table.busy .num{fill:#6A584C}
+.table.small{cursor:not-allowed;opacity:.32}
+.table.sel .top{fill:var(--caramel);stroke:#F6CF98;stroke-width:3}
+.table.sel .seat{fill:#F6CF98}
+.table.sel .num{fill:#fff}
+.table.nope{animation:nope .35s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.legend{display:flex;gap:20px;font-size:13px;color:#BBA999;margin:14px 6px 0;flex-wrap:wrap;font-weight:600}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.summary{margin-top:22px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px 12px;align-items:end;padding-top:22px;border-top:1px solid var(--edge)}
+.pick{font:600 27px/1.15 var(--serif);color:#FBF4EA;margin:0 0 4px;grid-column:1/-1}
+.pick small{display:block;font:600 13.5px/1.5 var(--sans);color:#A28F82;margin-top:4px}
+.field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A28F82;margin-bottom:7px}
+.field input{width:100%;background:#170F0B;border:1px solid #47362B;border-radius:14px;padding:14px 16px;color:#F4EADF;font:600 15px var(--sans);transition:border-color .2s}
+.field input::placeholder{color:#6E5C50}
+.field input:focus{outline:none;border-color:var(--caramel)}
+.error{color:#F0A487;font-size:13px;font-weight:600;min-height:20px;margin:10px 0 0}
+.done{display:none;text-align:center;padding:40px 20px 30px}
+.done.show{display:block;animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+.done svg{width:86px;height:86px;margin:0 auto 18px}
+.done circle{fill:none;stroke:var(--caramel);stroke-width:4;stroke-dasharray:252;stroke-dashoffset:252;animation:draw .8s .1s forwards}
+.done path{fill:none;stroke:#F6CF98;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font:600 40px/1 var(--serif);margin:0 0 10px;color:#FBF4EA}
+.done p{margin:0 auto;color:#CDBBAE;max-width:470px}
+.code{display:inline-block;margin:18px 0;padding:10px 18px;border-radius:12px;background:#170F0B;border:1px dashed #6E5545;font:800 18px var(--sans);letter-spacing:.14em;color:#F6CF98}
+.demo{margin-top:18px !important;font-size:13px;color:#8F7D71 !important}
+.again{margin-top:22px;background:transparent;border:1px solid #47362B;color:#EFE0D0}
+.again:hover{border-color:var(--caramel)}
+
+/* contacts */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px}
+.info{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:38px;display:flex;flex-direction:column;gap:26px}
+.info dl{margin:0;display:grid;gap:24px}
+.info dt{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.info dd{margin:5px 0 0;font:600 26px/1.2 var(--serif)}
+.map{position:relative;border-radius:var(--radius);overflow:hidden;min-height:400px;background:#E9DECF;box-shadow:var(--shadow)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* footer */
+footer{background:var(--ink);color:#CDBBAE;padding:50px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--paper)}
+.demo-badge{display:inline-flex;gap:10px;align-items:center;padding:9px 16px;border:1px solid #47362B;border-radius:999px;font-weight:600}
+.demo-badge i{width:7px;height:7px;border-radius:50%;background:var(--caramel)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+.sticky-cta{display:none}
+
+@media (max-width: 1020px){
+  .hero .wrap{grid-template-columns:1fr}
+  .visual{justify-self:center;max-width:430px}
+  .menu-grid{grid-template-columns:1fr;min-height:0}
+  .space-grid{grid-template-columns:1fr}
+  .card{min-height:320px}
+  .book-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .links{display:none}
+  .nav .btn{margin-left:auto}
+  .summary{grid-template-columns:1fr 1fr}
+  .summary .btn{grid-column:1/-1}
+}
+@media (max-width: 560px){
+  section{padding:88px 0}
+  .hero{padding:112px 0 70px;min-height:0}
+  .facts{gap:22px}
+  .fact b{font-size:25px}
+  .stamp{width:112px;height:112px}
+  .times{grid-template-columns:repeat(3, 1fr)}
+  .summary{grid-template-columns:1fr}
+  .nav .btn{padding:11px 16px;font-size:14px}
+  .panel{padding:20px}
+  .plan{padding:12px}
+  .item h3{font-size:23px}
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .4s}
+  .sticky-cta.show{transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  .item{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Lumen</a>
+    <nav class="links" aria-label="Розділи">
+      <a href="#menu">Меню</a><a href="#space">Простір</a><a href="#booking">Бронювання</a><a href="#contacts">Контакти</a>
+    </nav>
+    <a class="btn btn-dark" href="#booking">Забронювати</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap">
+      <div>
+        <div class="live reveal" id="live"><i></i><span>Зараз відкрито · до 22:00</span></div>
+        <div class="eyebrow reveal d1">Specialty coffee · Київ</div>
+        <h1 class="reveal d1">Кава, яку хочеться пити <em>повільно</em></h1>
+        <p class="lead reveal d2">Свіже обсмаження щотижня, домашня випічка зранку і столик біля вікна, який можна забронювати за 20 секунд.</p>
+        <div class="cta reveal d3">
+          <a class="btn btn-dark" href="#booking">Забронювати столик
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="#menu">Подивитися меню</a>
+        </div>
+        <div class="facts reveal d3">
+          <div class="fact"><b>08:00–22:00</b><span>щодня, без вихідних</span></div>
+          <div class="fact"><b>38 місць</b><span>і літня тераса</span></div>
+          <div class="fact"><b>Wi-Fi</b><span>і розетки біля столиків</span></div>
+        </div>
+      </div>
+
+      <div class="visual reveal d2" aria-hidden="true">
+        <svg class="cup" viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="porcelain" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F6EFE7"/><stop offset="1" stop-color="#E6D9CA"/></linearGradient>
+            <radialGradient id="crema" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#C99257"/><stop offset=".55" stop-color="#93582A"/><stop offset="1" stop-color="#5E3517"/></radialGradient>
+            <linearGradient id="saucer" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FBF6F0"/><stop offset="1" stop-color="#E3D5C4"/></linearGradient>
+          </defs>
+          <g class="steam"><path d="M168 132c-12-20 10-34-2-56-8-15 4-30 0-44"/><path d="M204 128c-12-22 12-36-2-60-9-15 5-30 1-46"/><path d="M240 132c-12-20 10-34-2-56-8-15 4-30 0-44"/></g>
+          <ellipse cx="200" cy="318" rx="158" ry="38" fill="url(#saucer)"/>
+          <ellipse cx="200" cy="312" rx="112" ry="22" fill="#E7DACA"/>
+          <path d="M318 196c44-8 52 58-6 66" fill="none" stroke="#F1E8DE" stroke-width="17" stroke-linecap="round"/>
+          <path d="M318 196c44-8 52 58-6 66" fill="none" stroke="#E2D3C2" stroke-width="5" stroke-linecap="round" transform="translate(3 3)" opacity=".6"/>
+          <path d="M88 172h236c0 84-38 136-118 136S88 256 88 172z" fill="url(#porcelain)"/>
+          <ellipse cx="206" cy="172" rx="118" ry="28" fill="#FFFFFF"/>
+          <ellipse cx="206" cy="174" rx="104" ry="21" fill="url(#crema)"/>
+          <g transform="translate(206 174) scale(1 .3) translate(-206 -176)" fill="#F4E3CC" opacity=".95">
+            <path d="M206 150c-15-24-58-16-50 18 6 26 38 36 50 58 12-22 44-32 50-58 8-34-35-42-50-18z"/>
+          </g>
+          <ellipse cx="206" cy="178" rx="20" ry="5" fill="#9C6232" opacity=".35"/>
+        </svg>
+        <svg class="bean" style="left:6%;top:10%;--r:-24deg" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="16" ry="24" fill="#6A4128"/><path d="M20 6c-10 14 10 30 0 44" stroke="#3A2214" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
+        <svg class="bean" style="right:4%;top:30%;--r:28deg;width:36px" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="16" ry="24" fill="#7B4B2D"/><path d="M20 6c-10 14 10 30 0 44" stroke="#3A2214" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
+        <svg class="bean" style="right:16%;bottom:4%;--r:62deg;width:30px" viewBox="0 0 40 56"><ellipse cx="20" cy="28" rx="16" ry="24" fill="#5C3720"/><path d="M20 6c-10 14 10 30 0 44" stroke="#3A2214" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>
+        <div class="stamp">
+          <svg class="ring" viewBox="0 0 140 140"><defs><path id="circ" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+            <text><textPath href="#circ">СВІЖЕ ОБСМАЖЕННЯ · ЩОТИЖНЯ ·</textPath></text></svg>
+          <div class="core"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><div class="eyebrow">Що ми готуємо</div><h2>Меню</h2></div>
+        <p class="reveal d1">Зерно світлого обсмаження з Ефіопії та Колумбії. Рослинне молоко — без доплати, сиропи — тільки власного приготування.</p>
+      </div>
+      <div class="tabs reveal" role="tablist" id="tabs"></div>
+      <div class="menu-grid" id="menu-grid" role="tabpanel"></div>
+      <p class="menu-note">Ціни в гривнях. Повне меню з алергенами — у касира.</p>
+    </div>
+  </section>
+
+  <!-- SPACE -->
+  <section id="space" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><div class="eyebrow">Атмосфера</div><h2>Простір для <em>своїх</em> ранків</h2></div>
+        <p class="reveal d1">Три зони під різний настрій: розмови біля вікна, тиха робота з ноутбуком і вечори на терасі.</p>
+      </div>
+      <div class="space-grid">
+        <article class="card reveal">
+          <svg class="art" viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D29C"/><stop offset=".5" stop-color="#C8873A"/><stop offset="1" stop-color="#5B3820"/></linearGradient></defs>
+            <rect width="520" height="460" fill="url(#w1)"/>
+            <g fill="#FFF4DE" opacity=".5"><rect x="120" y="40" width="120" height="150" rx="6"/><rect x="252" y="40" width="120" height="150" rx="6"/><rect x="120" y="202" width="120" height="80" rx="6"/><rect x="252" y="202" width="120" height="80" rx="6"/></g>
+            <g fill="#FFF8EA" opacity=".16"><path d="M120 282 L40 460 H260 L240 282z"/><path d="M252 282 L262 460 H470 L372 282z"/></g>
+            <g fill="#2E1B10" opacity=".55"><rect x="150" y="360" width="220" height="12" rx="6"/><rect x="250" y="372" width="14" height="88"/><path d="M200 344h30v12a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10z"/><path d="M300 336h22v20h-22z"/></g>
+          </svg>
+          <small>Зона 1</small><h3>Біля вікна</h3><p>Найсвітліші столики в залі — для ранкової кави й неспішних розмов.</p>
+        </article>
+        <article class="card reveal d1">
+          <svg class="art" viewBox="0 0 360 460" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55634B"/><stop offset="1" stop-color="#1C251A"/></linearGradient>
+              <radialGradient id="glow"><stop offset="0" stop-color="#FFD99A" stop-opacity=".85"/><stop offset="1" stop-color="#FFD99A" stop-opacity="0"/></radialGradient></defs>
+            <rect width="360" height="460" fill="url(#w2)"/>
+            <g stroke="#0F150E" stroke-width="2" opacity=".6"><path d="M90 0v120M200 0v90M300 0v130"/></g>
+            <circle cx="90" cy="150" r="90" fill="url(#glow)"/><circle cx="200" cy="120" r="80" fill="url(#glow)"/><circle cx="300" cy="160" r="95" fill="url(#glow)"/>
+            <g fill="#181F15"><path d="M66 120h48l-8 18H74z"/><path d="M178 90h44l-7 16h-30z"/><path d="M276 130h48l-8 18h-32z"/></g>
+            <g fill="#121810" opacity=".7"><rect x="30" y="300" width="300" height="10" rx="5"/><rect x="60" y="250" width="70" height="44" rx="5"/><rect x="240" y="262" width="56" height="32" rx="5"/></g>
+          </svg>
+          <small>Зона 2</small><h3>Тиха зала</h3><p>Без гучної музики й з розетками — зручно працювати.</p>
+        </article>
+        <article class="card reveal d2">
+          <svg class="art" viewBox="0 0 360 460" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2AC7C"/><stop offset=".5" stop-color="#8E5A78"/><stop offset="1" stop-color="#2A2140"/></linearGradient>
+              <radialGradient id="bulb"><stop offset="0" stop-color="#FFF1C9"/><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"/></radialGradient></defs>
+            <rect width="360" height="460" fill="url(#w3)"/>
+            <path d="M-10 90 Q 90 170 180 110 T 370 120" fill="none" stroke="#2A1D2E" stroke-width="2" opacity=".7"/>
+            <g id="bulbs"></g>
+            <g fill="#1B1426" opacity=".9"><path d="M0 460V350c30-40 60-10 80-50 20 40 50 20 70 60V460z"/><path d="M230 460V360c20-50 50-20 70-70 20 50 50 40 70 80V460z"/></g>
+          </svg>
+          <small>Зона 3</small><h3>Тераса</h3><p>З травня по жовтень, з пледами на прохолодні вечори.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><div class="eyebrow">Онлайн за 20 секунд</div><h2>Забронюйте <em>столик</em></h2>
+          <div class="tg-note"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 2.9 11.4c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.6.8 1.1.3l2.7-2.5 5 3.7c.9.5 1.5.2 1.7-.8L23 5.4c.3-1.3-.5-1.8-1.4-1.2zM9.1 14.2l8.5-6.2c.4-.3.8 0 .4.3l-7.1 6.6-.3 3.2-1.5-3.9z"/></svg>Бронювання одразу приходить адміністратору в Telegram</div>
+        </div>
+        <p class="reveal d1">Оберіть день, час і кількість гостей — на плані залу підсвітяться вільні столики. Натисніть на свій.</p>
+      </div>
+
+      <div class="book-grid">
+        <div class="panel reveal">
+          <p class="label">День</p><div class="days" id="days"></div>
+          <p class="label">Час</p><div class="times" id="times"></div>
+          <p class="label">Гостей</p>
+          <div class="stepper"><button type="button" id="minus" aria-label="Менше гостей">−</button><output id="guests">2</output><button type="button" id="plus" aria-label="Більше гостей">+</button><span id="guests-word">гості</span></div>
+        </div>
+
+        <div class="panel plan reveal d1">
+          <div id="form-area">
+            <svg id="plan" viewBox="0 0 600 440" role="group" aria-label="План залу"></svg>
+            <div class="legend"><span><i style="background:#4B382D;border:1px solid #6E5545"></i>Вільний</span><span><i style="background:#2A1F18;border:1px dashed #5A463A"></i>Зайнятий</span><span><i style="background:#C8873A"></i>Ваш вибір</span></div>
+            <div class="summary">
+              <p class="pick" id="pick">Оберіть столик на плані<small id="pick-sub">Вільні столики підсвічені</small></p>
+              <div class="field"><label for="name">Ім'я</label><input id="name" autocomplete="name" placeholder="Як до вас звертатися"></div>
+              <div class="field"><label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" placeholder="+380"></div>
+              <button class="btn btn-caramel" id="confirm" type="button">Підтвердити</button>
+            </div>
+            <p class="error" id="error" role="alert"></p>
+          </div>
+          <div class="done" id="done" aria-live="polite">
+            <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="40"/><path d="M27 46l12 12 24-26"/></svg>
+            <h3>Столик заброньовано!</h3>
+            <p id="done-text"></p>
+            <div class="code" id="code"></div>
+            <p class="demo">Це демо: бронювання ніде не зберігається. У робочій версії адміністратор отримує його в Telegram-боті, а гість — нагадування за годину до візиту.</p>
+            <button class="btn again" id="again" type="button">Забронювати ще</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal"><div class="eyebrow">Чекаємо на вас</div><h2>Як нас знайти</h2></div>
+        <p class="reveal d1">У тихому дворику в центрі міста: заходьте через арку, ліхтарик над дверима світить навіть удень.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info reveal">
+          <dl>
+            <div><dt>Адреса</dt><dd>вул. Прикладна, 12, Київ</dd></div>
+            <div><dt>Години роботи</dt><dd>Щодня 08:00–22:00</dd></div>
+            <div><dt>Телефон</dt><dd>+380 00 000 00 00</dd></div>
+          </dl>
+          <a class="btn btn-dark" href="#booking" style="align-self:flex-start">Забронювати столик</a>
+        </div>
+        <div class="map reveal d1" aria-hidden="true">
+          <svg viewBox="0 0 700 420" preserveAspectRatio="xMidYMid slice">
+            <rect width="700" height="420" fill="#E9DECF"/>
+            <path d="M-20 330 C 120 280, 220 380, 360 330 S 600 250, 720 300" fill="none" stroke="#C9D7D2" stroke-width="46"/>
+            <g fill="#D5DBC2"><rect x="40" y="40" width="150" height="110" rx="18"/><rect x="520" y="70" width="140" height="90" rx="18"/></g>
+            <g stroke="#FBF7F1" stroke-linecap="round" fill="none">
+              <path d="M-20 200 H720" stroke-width="22"/><path d="M250 -20 V440" stroke-width="22"/><path d="M470 -20 L 420 440" stroke-width="16"/>
+              <path d="M-20 90 H720" stroke-width="10"/><path d="M120 -20 V440" stroke-width="10"/><path d="M600 -20 V440" stroke-width="10"/><path d="M-20 260 L 700 140" stroke-width="8"/>
+            </g>
+            <g fill="#DCCDBA"><rect x="270" y="110" width="80" height="70" rx="6"/><rect x="140" y="220" width="90" height="60" rx="6"/><rect x="490" y="215" width="90" height="70" rx="6"/><rect x="280" y="222" width="110" height="40" rx="6"/></g>
+            <g class="pin"><path d="M352 176c0-22-18-40-40-40s-40 18-40 40c0 30 40 64 40 64s40-34 40-64z" fill="#C8873A"/><circle cx="312" cy="174" r="15" fill="#FBF7F1"/></g>
+            <ellipse cx="312" cy="246" rx="18" ry="5" fill="#000" opacity=".12"/>
+            <g transform="translate(372 120)"><rect width="150" height="46" rx="14" fill="#271B15"/><text x="75" y="29" fill="#FBF7F1" font-family="Manrope, sans-serif" font-weight="800" font-size="15" text-anchor="middle">Lumen Coffee</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Lumen</a>
+    <span class="demo-badge"><i></i>Демо-сайт для портфоліо · назва й заклад вигадані</span>
+    <span>Дизайн, верстка, онлайн-бронювання · 2026</span>
+  </div>
+</footer>
+
+<a class="btn btn-caramel sticky-cta" id="sticky" href="#booking">Забронювати столик</a>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const DAYS = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+
+  /* nav + sticky button */
+  const nav = $("#nav"), sticky = $("#sticky"), booking = $("#booking");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", scrollY > 30);
+    const b = booking.getBoundingClientRect();
+    sticky.classList.toggle("show", scrollY > 500 && (b.top > innerHeight || b.bottom < 0));
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* open / closed right now (Kyiv time) */
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Kyiv", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const kyivMin = +parts.find(p => p.type === "hour").value * 60 + +parts.find(p => p.type === "minute").value;
+  const isOpen = kyivMin >= 480 && kyivMin < 1320;
+  $("#live").classList.toggle("closed", !isOpen);
+  $("#live span").textContent = isOpen ? "Зараз відкрито · до 22:00" : "Зараз зачинено · відкриємося о 08:00";
+
+  /* scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* marquee */
+  const words = ["Еспресо", "Флет-вайт", "Раф з халвою", "V60", "Матча", "Круасани", "Сирники", "Колд брю"];
+  $("#track").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join("");
+
+  /* terrace string lights */
+  const bulbs = [];
+  for (let i = 0; i <= 12; i++) {
+    const x = -10 + i * 31.5, t = i / 12;
+    const y = t < .5 ? 90 + (1 - Math.pow(1 - t * 2, 2)) * 45 - t * 40 : 110 + Math.sin((t - .5) * Math.PI) * 18;
+    bulbs.push(`<circle cx="${x}" cy="${y + 8}" r="16" fill="url(#bulb)" opacity=".7"/><circle cx="${x}" cy="${y + 8}" r="4" fill="#FFF3D1"/>`);
+  }
+  $("#bulbs").innerHTML = bulbs.join("");
+
+  /* menu */
+  const MENU = {
+    "Кава": [["Еспресо", "Колумбія: карамель, какао, горіх", 55], ["Американо", "Подвійний еспресо й гаряча вода", 60],
+             ["Капучино", "Еспресо, молоко, щільна пінка", 75], ["Флет-вайт", "Подвійний ристрето й шовковисте молоко", 85],
+             ["Лате", "М'який смак, більше молока", 80], ["Раф з халвою", "Вершки, ваніль і соняшникова халва", 95, "хіт"],
+             ["V60", "Фільтр-кава з ефіопського лоту", 110], ["Колд брю", "Холодне заварювання 16 годин", 90, "нове"]],
+    "Не кава": [["Матча-лате", "Японська матча на молоці", 105], ["Какао", "Бельгійський шоколад і маршмелоу", 80],
+                ["Листовий чай", "Чорний, зелений або трав'яний", 65], ["Лимонад", "Обліпиха та розмарин", 85]],
+    "Десерти": [["Круасан", "Вершкове масло, хрустка скоринка", 70], ["Чізкейк Нью-Йорк", "Класичний, з ягідним соусом", 120, "хіт"],
+                ["Брауні", "Темний шоколад і волоський горіх", 85], ["Морквяний торт", "Крем-чиз і кориця", 110]],
+    "Сніданки": [["Сирники", "Зі сметаною та ягідним джемом", 165, "хіт"], ["Гранола", "Йогурт, мед, сезонні фрукти", 140],
+                 ["Яйце Бенедикт", "Бріош, шпинат, голландський соус", 195], ["Тост з авокадо", "Житній хліб, яйце пашот, кунжут", 175]],
+  };
+  const tabs = $("#tabs"), grid = $("#menu-grid");
+  const showMenu = cat => {
+    tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.cat === cat));
+    grid.innerHTML = MENU[cat].map(([n, d, p, tag], i) =>
+      `<div class="item" style="animation-delay:${i * 55}ms"><h3>${n}${tag ? `<span class="tag">${tag}</span>` : ""}</h3><span class="dots"></span><span class="price">${p} ₴</span><p>${d}</p></div>`).join("");
+  };
+  tabs.innerHTML = Object.keys(MENU).map(c => `<button class="tab" role="tab" data-cat="${c}">${c}</button>`).join("");
+  tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) showMenu(t.dataset.cat); });
+  showMenu("Кава");
+
+  /* booking */
+  const TABLES = [
+    { id: 1, x: 100, y: 92, r: 26, seats: 2 }, { id: 2, x: 200, y: 92, r: 26, seats: 2 }, { id: 3, x: 300, y: 92, r: 26, seats: 2 },
+    { id: 4, x: 420, y: 96, w: 104, h: 56, seats: 4 }, { id: 5, x: 120, y: 214, w: 104, h: 56, seats: 4 },
+    { id: 6, x: 285, y: 214, w: 150, h: 56, seats: 6 }, { id: 7, x: 400, y: 334, r: 32, seats: 4 },
+    { id: 8, x: 185, y: 336, w: 196, h: 56, seats: 8 }, { id: 9, x: 410, y: 214, r: 24, seats: 2 },
+  ];
+  const hash = s => { let x = 2166136261; for (const ch of s) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; };
+  const pad = n => String(n).padStart(2, "0");
+  const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const dates = [...Array(7)].map((_, i) => new Date(today.getTime() + i * 864e5));
+  const slots = []; for (let m = 8 * 60; m <= 21 * 60; m += 30) slots.push(`${pad(m / 60 | 0)}:${pad(m % 60)}`);
+  const state = { day: 0, time: null, guests: 2, table: null };
+  const shot = location.hash === "#shot";  // preset used only for portfolio screenshots
+  if (shot) { state.day = 1; state.time = "12:30"; state.guests = 4; state.table = 6; $("#name").value = "Олена"; $("#phone").value = "+380 00 000 00 00"; }
+
+  const isBusy = (t, time) => {
+    if (shot && t.id === 6) return false;
+    const hour = +time.slice(0, 2), peak = (hour >= 9 && hour <= 11) || (hour >= 18 && hour <= 20) ? 52 : 24;
+    return hash(`${keyOf(dates[state.day])}|${time}|${t.id}`) % 100 < peak;
+  };
+  const slotPassed = time => {
+    if (state.day !== 0) return false;
+    const now = new Date(), [h, m] = time.split(":").map(Number);
+    return h * 60 + m < now.getHours() * 60 + now.getMinutes() + 30;
+  };
+  const guestsWord = n => n === 1 ? "гість" : n < 5 ? "гості" : "гостей";
+  const seatsWord = n => n === 1 ? "місце" : n < 5 ? "місця" : "місць";
+
+  const renderDays = () => {
+    $("#days").innerHTML = dates.map((d, i) =>
+      `<button type="button" class="chip" aria-pressed="${i === state.day}" data-i="${i}"><small>${i === 0 ? "сьог." : DAYS[d.getDay()]}</small>${d.getDate()}</button>`).join("");
+  };
+  const renderTimes = () => {
+    if (state.time && slotPassed(state.time)) state.time = null;
+    if (!state.time) state.time = slots.find(s => !slotPassed(s)) || null;
+    $("#times").innerHTML = slots.map(s =>
+      `<button type="button" class="chip" aria-pressed="${s === state.time}" data-t="${s}" ${slotPassed(s) ? "disabled" : ""}>${s}</button>`).join("");
+    const box = $("#times"), sel = $("#times .chip[aria-pressed=true]");  // scroll only the list, never the page
+    if (sel && (sel.offsetTop < box.scrollTop || sel.offsetTop + sel.offsetHeight > box.scrollTop + box.clientHeight)) box.scrollTop = sel.offsetTop - 8;
+  };
+  const seatsOf = t => {
+    const out = [];
+    if (t.r) {
+      for (let i = 0; i < t.seats; i++) {
+        const a = (i / t.seats) * Math.PI * 2 - Math.PI / 2;
+        out.push([t.x + Math.cos(a) * (t.r + 15), t.y + Math.sin(a) * (t.r + 15)]);
+      }
+    } else {
+      const k = t.seats / 2;
+      for (let i = 0; i < k; i++) {
+        const x = t.x - t.w / 2 + t.w * (i + .5) / k;
+        out.push([x, t.y - t.h / 2 - 14], [x, t.y + t.h / 2 + 14]);
+      }
+    }
+    return out;
+  };
+  const renderPlan = () => {
+    const tables = TABLES.map(t => {
+      const busy = !state.time || isBusy(t, state.time), small = t.seats < state.guests;
+      if (state.table === t.id && (busy || small)) state.table = null;
+      const cls = ["table", busy ? "busy" : "", small && !busy ? "small" : "", state.table === t.id ? "sel" : ""].join(" ");
+      const seats = seatsOf(t).map(([x, y]) => `<circle class="seat" cx="${x}" cy="${y}" r="8.5"/>`).join("");
+      const top = t.r ? `<circle class="top" cx="${t.x}" cy="${t.y}" r="${t.r}"/>`
+                      : `<rect class="top" x="${t.x - t.w / 2}" y="${t.y - t.h / 2}" width="${t.w}" height="${t.h}" rx="12"/>`;
+      const label = `Столик ${t.id}, ${t.seats} ${seatsWord(t.seats)}, ${busy ? "зайнятий" : small ? "замалий" : "вільний"}`;
+      return `<g class="${cls}" data-id="${t.id}" tabindex="${busy || small ? -1 : 0}" role="button" aria-label="${label}">${seats}${top}<text class="num" x="${t.x}" y="${t.y}">${t.id}</text></g>`;
+    }).join("");
+    $("#plan").innerHTML = `
+      <rect class="wall" x="14" y="14" width="572" height="412" rx="20"/>
+      <path class="win" d="M70 16H170M210 16H320M360 16H470"/>
+      <text class="plan-text" x="270" y="40" text-anchor="middle">вікна</text>
+      <rect class="bar" x="492" y="168" width="80" height="244" rx="12"/>
+      <text class="plan-text" transform="translate(538 290) rotate(90)" text-anchor="middle">бар</text>
+      <path d="M14 326V396" stroke="#1B120E" stroke-width="7"/>
+      <text class="plan-text" x="44" y="366" text-anchor="start">вхід</text>${tables}`;
+    updatePick();
+  };
+  const updatePick = () => {
+    const d = dates[state.day], when = `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} · ${state.time || "—"}`;
+    const t = TABLES.find(x => x.id === state.table);
+    $("#pick").innerHTML = t ? `Столик №${t.id} · ${t.seats} ${seatsWord(t.seats)}<small>${when} · ${state.guests} ${guestsWord(state.guests)}</small>`
+                             : `Оберіть столик на плані<small>${when} · ${state.guests} ${guestsWord(state.guests)}</small>`;
+    $("#guests").textContent = state.guests; $("#guests-word").textContent = guestsWord(state.guests);
+    $("#minus").disabled = state.guests <= 1; $("#plus").disabled = state.guests >= 8;
+  };
+  const choose = g => {
+    if (!g) return;
+    if (g.classList.contains("busy") || g.classList.contains("small")) {
+      g.classList.remove("nope"); void g.getBBox(); g.classList.add("nope"); return;
+    }
+    state.table = +g.dataset.id; $("#error").textContent = ""; renderPlan();
+    const sel = $(`#plan .table[data-id="${state.table}"]`); if (sel) sel.focus({ preventScroll: true });
+  };
+
+  $("#days").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.day = +b.dataset.i; renderDays(); renderTimes(); renderPlan(); });
+  $("#times").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b || b.disabled) return; state.time = b.dataset.t; renderTimes(); renderPlan(); });
+  $("#minus").addEventListener("click", () => { state.guests = Math.max(1, state.guests - 1); renderPlan(); });
+  $("#plus").addEventListener("click", () => { state.guests = Math.min(8, state.guests + 1); renderPlan(); });
+  $("#plan").addEventListener("click", e => choose(e.target.closest(".table")));
+  $("#plan").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(e.target.closest(".table")); } });
+
+  $("#confirm").addEventListener("click", () => {
+    const name = $("#name").value.trim(), phone = $("#phone").value.trim();
+    const err = !state.table ? "Оберіть вільний столик на плані залу." : !name ? "Вкажіть, будь ласка, ваше ім'я."
+              : phone.replace(/\D/g, "").length < 9 ? "Вкажіть номер телефону, щоб ми могли підтвердити бронювання." : "";
+    $("#error").textContent = err;
+    if (err) return;
+    const d = dates[state.day];
+    $("#done-text").textContent = `${name}, чекаємо на вас ${d.getDate()} ${MONTHS[d.getMonth()]} о ${state.time}. Столик №${state.table}, ${state.guests} ${guestsWord(state.guests)}.`;
+    $("#code").textContent = "LM-" + (1000 + hash(name + state.time + state.table) % 9000);
+    $("#form-area").style.display = "none"; $("#done").classList.add("show");
+  });
+  $("#again").addEventListener("click", () => {
+    state.table = null; $("#done").classList.remove("show"); $("#form-area").style.display = ""; renderPlan();
+  });
+
+  renderDays(); renderTimes(); renderPlan();
+})();
+</script>
+</body>
+</html>
