@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SVK | Шиномонтаж на Оболоні · 2 точки (демо)</title>
+<meta name="description" content="Шиномонтаж, балансування, ремонт проколів і сезонна заміна гуми на Петра Панча та на Луговій. Оберіть точку й час онлайн.">
+<style>
+:root{--bg:#111214;--fg:#f2f2f2;--muted:#a0a4ab;--card:#1a1c20;--line:#2c2f35;--acc:#ff7a1a;--acc-fg:#111111;--hero:radial-gradient(1200px 500px at 80% -10%, rgba(255,122,26,.16), transparent 60%), #111214;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:#111;color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+.demo b{color:var(--acc)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.3px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo .ic{color:var(--acc)}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:var(--acc-fg);font-weight:700;border:0;border-radius:12px;padding:13px 20px;text-decoration:none;cursor:pointer;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.hero{background:var(--hero);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.5px;margin-bottom:18px}
+.sub{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.badge .ic{color:var(--acc)}
+.art{position:relative;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
+.art .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--acc) 55%,transparent),transparent 62%),var(--card);border:1px solid var(--line)}
+.art .big{position:absolute;inset:16%;color:var(--acc);opacity:.95}
+.art .big svg{width:100%;height:100%;stroke-width:1.1}
+.art .chip{position:absolute;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;gap:8px;align-items:center}
+.art .chip .ic{color:var(--acc)}
+.chip.a{top:8%;right:-2%} .chip.b{bottom:10%;left:-4%}
+section{padding:72px 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin-bottom:10px;letter-spacing:-.3px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,border-color .2s}
+.svc:hover{transform:translateY(-3px);border-color:var(--acc)}
+.svc-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:16px}
+.svc h3{font-size:18px;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:15px}
+.price{margin-top:12px;font-weight:700;color:var(--acc)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+ol.steps{list-style:none;display:grid;gap:14px}
+ol.steps li{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+ol.steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-fg);font-weight:800;display:grid;place-items:center}
+ol.steps p{color:var(--muted);font-size:15px}
+ul.perks{list-style:none;display:grid;gap:12px;margin-top:20px}
+ul.perks li{display:flex;gap:10px;align-items:flex-start}
+ul.perks .ic{color:var(--acc);flex:none;margin-top:2px}
+.calc{background:var(--hero)}
+.calc-in{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.calc-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:16px}
+.calc-box label{display:block;font-size:16px;color:var(--fg)}
+.calc-box input{width:100%;accent-color:var(--acc);padding:0;border:0}
+.calc-out{font-size:22px}
+.calc-out b{color:var(--acc)}
+.reviews{text-align:center}
+.score{font-size:72px;font-weight:800;line-height:1}
+.stars{display:flex;gap:4px;justify-content:center;margin:12px 0}
+.st{color:var(--line)} .st.on{color:#F5B400} .st.on svg{fill:#F5B400}
+.book{background:var(--hero)}
+.book-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:14px;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+.ok{display:none;background:color-mix(in srgb,var(--acc) 15%,transparent);border:1px solid var(--acc);border-radius:14px;padding:16px;font-size:15px}
+.contacts{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.cinfo{display:grid;gap:16px}
+.ci{display:flex;gap:12px;align-items:flex-start}
+.ci .ic{color:var(--acc);flex:none;margin-top:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:6px 0;border-bottom:1px dashed var(--line)}
+td:last-child{text-align:right;font-weight:600}
+iframe{width:100%;height:100%;min-height:340px;border:0;border-radius:18px;filter:grayscale(.4) invert(.92) hue-rotate(180deg) brightness(.95)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fab{display:none;position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acc-fg);align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:860px){
+  .nav nav{display:none} .nav .btn{margin-left:auto;padding:10px 14px}
+  .hero .wrap,.how,.calc-in,.book-in,.contacts{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr} .art{max-width:300px} .row{grid-template-columns:1fr}
+  .fab{display:flex} section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Демо-концепт сайту для <b>«SVK»</b>. Підготовлено як пропозиція, це не офіційний сайт.</div>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>SVK</a>
+  <nav><a href="#services">Послуги</a><a href="#how">Як ми працюємо</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a></nav>
+  <a class="btn" href="#book"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Записатися</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Шиномонтаж на Оболоні · 2 точки</span>
+    <h1>Шиномонтаж SVK: дві точки на Оболоні, запис без черги</h1>
+    <p class="sub">Шиномонтаж, балансування, ремонт проколів і сезонна заміна гуми на Петра Панча та на Луговій. Оберіть точку й час онлайн.</p>
+    <div class="cta">
+      <a class="btn" href="#book"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Записатися онлайн</a>
+      <a class="btn ghost" href="tel:+380987885008"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>098 788 50 08</a>
+    </div>
+    <div class="badges">
+      <span class="badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><b>4.8</b>&nbsp;· 439 відгуків у Google</span>
+      <span class="badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Пн–Сб з 08:00 до 19:00</span>
+      <span class="badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>вул. Петра Панча, 8 · вул. Лугова, 18а</span>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="big"><svg class="" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3.5 9l6.6 2.2M13.9 12.8l6.6 2.2M3.5 15l6.6-2.2M13.9 11.2l6.6-2.2"/></svg></div>
+    <div class="chip a"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>4.8–4.9 · 439 відгуків</div>
+    <div class="chip b"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>2 точки на Оболоні</div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Що робимо</h2>
+  <p class="muted">Легкові авто й кросовери. Обидві точки працюють з понеділка по суботу.</p>
+  <div class="grid"><article class="svc">
+  <div class="svc-ic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></div>
+  <h3>Шиномонтаж</h3>
+  <p>Сезонна заміна шин на дисках будь-якого радіуса.</p>
+  
+</article><article class="svc">
+  <div class="svc-ic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
+  <h3>Балансування</h3>
+  <p>Прибираємо биття й вібрацію керма.</p>
+  
+</article><article class="svc">
+  <div class="svc-ic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+  <h3>Ремонт проколів</h3>
+  <p>Латка або грибок, перевірка герметичності.</p>
+  
+</article><article class="svc">
+  <div class="svc-ic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3.5 9l6.6 2.2M13.9 12.8l6.6 2.2M3.5 15l6.6-2.2M13.9 11.2l6.6-2.2"/></svg></div>
+  <h3>Ремонт дисків</h3>
+  <p>Рихтування після ям і бордюрів.</p>
+  
+</article><article class="svc">
+  <div class="svc-ic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+  <h3>Сезонна заміна</h3>
+  <p>Запишіться заздалегідь, щоб не стояти в черзі в сезон.</p>
+  
+</article><article class="svc">
+  <div class="svc-ic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>
+  <h3>Перевірка перед поїздкою</h3>
+  <p>Тиск, протектор, боковини, все за кілька хвилин.</p>
+  
+</article></div>
+  <p class="note">Тексти й ціни в демо-версії приблизні. У робочій версії поставимо ваші.</p>
+</div></section>
+
+<section id="how"><div class="wrap how">
+  <div>
+    <h2>Як ми працюємо</h2>
+    <p class="muted">Обираєте зручну точку й час, приїжджаєте без черги.</p>
+    <ul class="perks"><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Дві точки: Петра Панча, 8 і Лугова, 18а</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Ціну кажемо до початку роботи</span></li><li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Пн–Сб з самого ранку</span></li></ul>
+  </div>
+  <ol class="steps"><li><span class="n">1</span><div><b>Запис онлайн</b><p>Точка, послуга й час за хвилину.</p></div></li><li><span class="n">2</span><div><b>Приїзд</b><p>Без черги, у заброньований час.</p></div></li><li><span class="n">3</span><div><b>Робота</b><p>Шиномонтаж, балансування чи ремонт.</p></div></li><li><span class="n">4</span><div><b>Готово</b><p>Нагадаємо про наступну сезонну заміну.</p></div></li></ol>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+  <h2>Нам довіряють</h2>
+  <div class="score">4.8</div>
+  <div class="stars"><span class="st on"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="st on"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="st on"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="st on"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="st on"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span></div>
+  <p class="muted">Середня оцінка на основі 439 відгуків у Google Картах</p>
+  <p style="margin-top:22px"><a class="btn ghost" href="https://www.google.com/maps/place/%D0%A8%D0%B8%D0%BD%D0%BE%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6+SVK/@50.5137974,30.4645402,17z/data=!3m1!4b1!4m6!3m5!1s0x40d4d27c8d4125fb:0x39a548265aaf7eb2!8m2!3d50.5137974!4d30.4645402!16s%2Fg%2F11f1f__nq6" target="_blank" rel="noopener">Читати відгуки в Google</a></p>
+</div></section>
+
+<section class="book" id="book"><div class="wrap book-in">
+  <div>
+    <h2>Запис на шиномонтаж</h2>
+    <p class="muted">У коментарі вкажіть точку: Петра Панча або Лугова.</p>
+    <ul class="perks">
+      <li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Заявка одразу приходить вам у Telegram, нічого не губиться</span></li>
+      <li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Клієнт обирає зручний час сам, навіть уночі</span></li>
+      <li><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Або просто дзвінок: <a href="tel:+380987885008">098 788 50 08</a></span></li>
+    </ul>
+  </div>
+  <form id="f" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.querySelector('button').style.display='none';">
+    <div class="row">
+      <label>Ваше ім'я<input required placeholder="Олена"></label>
+      <label>Телефон<input required type="tel" placeholder="+380"></label>
+    </div>
+    <label>Послуга<select><option>Шиномонтаж</option><option>Балансування</option><option>Ремонт проколів</option><option>Ремонт дисків</option><option>Сезонна заміна</option><option>Перевірка перед поїздкою</option></select></label>
+    <div class="row">
+      <label>Дата<input type="date"></label>
+      <label>Час<input type="time" value="10:00"></label>
+    </div>
+    <label>Коментар<textarea rows="3" placeholder="Наприклад: Лугова, R16, заміна на зимову"></textarea></label>
+    <button class="btn" type="submit"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Надіслати заявку</button>
+    <div class="ok"><b>Дякуємо, заявку прийнято!</b><br>У робочій версії вона одразу прийде вам у Telegram, а клієнт отримає підтвердження.</div>
+  </form>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+  <h2>Контакти</h2>
+  <div class="contacts" style="margin-top:26px">
+    <div class="cinfo">
+      <div class="ci"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Адреса</b><br>вул. Петра Панча, 8 · вул. Лугова, 18а, Київ</div></div>
+      <div class="ci"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><div><b>Телефон</b><br><a href="tel:+380987885008">098 788 50 08</a></div></div>
+      <div class="ci"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div style="flex:1"><b>Графік роботи</b><table><tr><td>Петра Панча, Пн–Сб</td><td>08:00–19:00</td></tr><tr><td>Лугова, Пн–Сб</td><td>08:30–19:00</td></tr><tr><td>Неділя</td><td>вихідний</td></tr></table></div></div>
+    </div>
+    <iframe loading="lazy" title="Карта" src="https://www.google.com/maps?q=SVK%2C%20%D0%B2%D1%83%D0%BB.%20%D0%9F%D0%B5%D1%82%D1%80%D0%B0%20%D0%9F%D0%B0%D0%BD%D1%87%D0%B0%2C%208%20%C2%B7%20%D0%B2%D1%83%D0%BB.%20%D0%9B%D1%83%D0%B3%D0%BE%D0%B2%D0%B0%2C%2018%D0%B0%2C%20%D0%9A%D0%B8%D1%97%D0%B2&output=embed"></iframe>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© SVK, Київ</span><span>Демо-версія сайту. Розробка: сайти з онлайн-записом для бізнесу</span></div></footer>
+<a class="fab" href="tel:+380987885008" aria-label="Подзвонити"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+</body>
+</html>
